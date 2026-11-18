@@ -1,0 +1,9 @@
+node_modules/
+out/
+public/ph/
+narr/*.wav
+narr/quarto/
+narr/casa/
+narr/dub_work/
+narr/transc-*
+*.log

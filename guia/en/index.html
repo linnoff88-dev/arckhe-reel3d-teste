@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reel3d — animated 3D video with code</title>
+<meta name="description" content="9:16 reels of a bedroom and a house built piece by piece in code, with light computed by path tracing on the GPU and local narration. No AI video.">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/reel3d-teste/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/reel3d-teste/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/reel3d-teste/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
+    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#FACC15; --amb2:#fde68a; --sky:#38bdf8; --pro:#cbd5e1;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#a16207; --amb2:#854d0e; --sky:#0369a1; --pro:#b45309;
+    color-scheme:light;
+  }
+  body.light .hero .glow{opacity:.5}
+  body.light pre{background:#0e0e14;color:#d6d6e0}
+  body.light pre .c{color:#8a8a98}
+  body.light pre .k{color:#FACC15}
+  body.light .btn{background:#FACC15}
+  body.light .step .b{background:#FACC15}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
+  a{color:var(--amb);text-decoration:none}
+  code,pre{font-family:"JetBrains Mono",monospace}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+  .mut{color:var(--mut)} .amb{color:var(--amb)}
+  .chip{display:inline-block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600;font-family:Sora}
+  nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:rgba(12,12,16,.78);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+  nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
+  nav .brand .emoji{font-size:1.25rem}
+  nav .sep{color:var(--mut);opacity:.45}
+  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .inema:hover{filter:brightness(1.15)}
+  nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .pro:hover{filter:brightness(1.15)}
+  nav .clubpro{display:inline-flex;align-items:center;gap:6px}
+  nav .links{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:.92rem}
+  nav .links a.sec{color:var(--mut)} nav .links a.sec:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px;font-family:Sora;font-size:.78rem}
+  .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(250,204,21,.12)}
+  .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
+  .tgl:hover{border-color:var(--amb)}
+  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  @media(max-width:760px){nav .links a.sec{display:none}}
+  @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero .glow{position:absolute;inset:-40% -20% auto auto;width:70%;height:600px;background:radial-gradient(closest-side,rgba(250,204,21,.18),transparent 70%);pointer-events:none}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:74px 22px}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;letter-spacing:-.025em}
+  .hero p.lead{font-size:1.18rem;color:var(--mut);margin:1.1em 0 1.6em;max-width:34ch}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
+  .hero figure img{width:100%;display:block}
+  .resumo{padding:38px 0 34px;border-bottom:1px solid var(--line)}
+  .resumo p{font-size:1.12rem;line-height:1.7;max-width:74ch;margin:.55em 0 0}
+  @media(max-width:780px){.hero .wrap{grid-template-columns:1fr;padding:48px 22px}}
+  section{padding:62px 0;border-bottom:1px solid var(--line)}
+  section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em}
+  section .sub{color:var(--mut);margin:.6em 0 2em;max-width:62ch}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:820px){.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:540px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{font-size:1.05rem;margin-bottom:.4em}
+  .card p{color:var(--mut);font-size:.92rem;margin:0}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .flow span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.45em .9em;font-size:.85rem;font-family:Sora;font-weight:600}
+  .flow .arr{color:var(--amb);border:none;background:none;padding:0 .1em}
+  pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}
+  pre .c{color:#6f6f7c} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
+  .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
+  .step>div,.card{min-width:0}
+  p code,li code,td code{overflow-wrap:anywhere}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step h3{font-size:1.12rem;margin-bottom:.3em}
+  .step p{color:var(--mut);margin:.2em 0 .7em}
+  .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:820px}
+  @media(max-width:680px){.ex{grid-template-columns:1fr}}
+  .ex figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .ex figure img,.ex figure video{width:100%;display:block;background:#000}
+  .ex figcaption{padding:12px 14px;font-size:.88rem;color:var(--mut);background:var(--card)}
+  .phase{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .phase:last-child{border:none}
+  .phase .tag{flex:0 0 92px;font-family:Sora;font-weight:800;color:var(--amb)}
+  .phase .d strong{display:block;margin-bottom:.2em}
+  .phase .d span{color:var(--mut);font-size:.92rem}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+  th{font-family:Sora;color:var(--mut);font-weight:600}
+  .tbl{overflow-x:auto}
+  footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px 6px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top"><span class="emoji">🏠</span> reel3d</a>
+  <span class="sep">|</span>
+  <span class="clubpro">
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <div class="links">
+    <a class="sec" href="#oque">What it is</a>
+    <a class="sec" href="#fluxo">How it works</a>
+    <a class="sec" href="#guia">User guide</a>
+    <a class="sec" href="#exemplos">Videos</a>
+    <a class="sec" href="#roadmap">Next</a>
+    <span class="lang"><a href="../">PT</a><a class="on" href="./">EN</a><a href="../es/">ES</a></span>
+    <button class="tgl" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+    <a class="btn" href="https://github.com/inematds/reel3d-teste" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div>
+      <span class="chip">3D video by code · no AI video</span>
+      <h1>Create animated video with <span class="amb">code</span></h1>
+      <p class="lead">A bedroom and a house built piece by piece, with real light computed on the graphics card and narration in a local voice.</p>
+      <div class="cta">
+        <a class="btn" href="#exemplos">Watch the videos</a>
+        <a class="btn ghost" href="#guia">Start the guide</a>
+      </div>
+    </div>
+    <figure><img src="../assets/banner-en.jpg" alt="Banner: 3D reel made with code, bedroom built piece by piece"></figure>
+  </div>
+</header>
+
+<section id="resumo" class="resumo"><div class="wrap">
+  <span class="chip">In short</span>
+  <p>reel3d is a project that makes short 3D videos (9:16 format, for phones) by writing the scene in code, without using an artificial intelligence video generator. Each piece of furniture is a part with real-world dimensions that animates into place; the light is computed by <em>path tracing</em> (a simulation of how light hits and bounces off surfaces) on the graphics card. It is for anyone who wants to show spaces, products or ideas with full control of camera and timing. To run it, you need Node.js, a graphics card and patience: each frame takes a few seconds.</p>
+</div></section>
+
+<section id="oque"><div class="wrap">
+  <span class="chip">What it is</span>
+  <h2>A scene you write, not one you roll the dice on</h2>
+  <p class="sub">Instead of asking an AI for a video and hoping for the best, you describe the space in TypeScript. Everything is repeatable: same code, same video.</p>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-en.jpg" alt="Banner with the parts of the project: scene in code, path tracing, CC0 furniture, local narration" loading="lazy" style="width:100%;display:block"></figure>
+  <div class="grid g3">
+    <div class="card"><h3>🧱 Real-scale scene</h3><p>Walls, bed, wardrobes and counters are boxes with dimensions in meters; ready-made models (sofa, plants, lamp) come from Poly Haven, free to use (CC0).</p></div>
+    <div class="card"><h3>💡 Photorealistic light</h3><p>three-gpu-pathtracer accumulates 64 samples per frame with 4 light bounces, and a denoise filter cleans up the grain at the end.</p></div>
+    <div class="card"><h3>🎙️ Synchronized narration</h3><p>The voice is generated locally (chatterbox, through inemavox); the timing of each sentence drives the camera shots and the captions.</p></div>
+  </div>
+</div></section>
+
+<section id="fluxo"><div class="wrap">
+  <span class="chip">How it works</span>
+  <h2>From script to MP4</h2>
+  <p class="sub">Remotion opens the scene in a headless browser, three.js builds the 3D, and the path tracer computes the light frame by frame.</p>
+  <div class="flow">
+    <span>Script (.txt)</span><span class="arr">→</span>
+    <span>Narration per sentence</span><span class="arr">→</span>
+    <span>tempos.json</span><span class="arr">→</span>
+    <span>Scene + camera (src/)</span><span class="arr">→</span>
+    <span>Path tracing on the GPU</span><span class="arr">→</span>
+    <span>Denoise filter</span><span class="arr">→</span>
+    <span>MP4 with voice</span>
+  </div>
+  <div class="grid g3" style="margin-top:26px">
+    <div class="card"><h3>src/engine.tsx</h3><p>The shared engine: PBR materials, boxes, model loading, camera shots, per-frame path tracing and word-by-word captions.</p></div>
+    <div class="card"><h3>src/Quarto60.tsx · src/Casa90.tsx</h3><p>Each video is a composition: it builds the scene and says when each piece comes in and where the camera goes.</p></div>
+    <div class="card"><h3>produz.sh</h3><p>Full render, denoise filter, narration merge and a light copy (up to 44 MB) to send on Telegram.</p></div>
+  </div>
+</div></section>
+
+<section id="pre"><div class="wrap">
+  <span class="chip">Prerequisites</span>
+  <h2>What you need</h2>
+  <p class="sub">Tested on an NVIDIA GB10 (DGX Spark) with Linux ARM64. Any GPU with Vulkan should work; only the time changes.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Node.js 20+</h3><p>For Remotion and three.js.</p><pre><span class="k">node</span> -v</pre></div>
+    <div class="card"><h3>GPU with Vulkan</h3><p>The render uses <code>--gl=angle</code> (real GPU). <code>--gl=swangle</code> falls back to the CPU and is very slow.</p><pre><span class="k">vulkaninfo</span> --summary</pre></div>
+    <div class="card"><h3>ffmpeg</h3><p>Denoise filter, voice merge and final compression.</p><pre><span class="k">ffmpeg</span> -version</pre></div>
+  </div>
+</div></section>
+
+<section id="guia"><div class="wrap">
+  <span class="chip">User guide · step by step</span>
+  <h2>Render the bedroom and the house</h2>
+  <p class="sub">The commands below are the same ones used to generate the two videos on this page.</p>
+
+  <div class="step"><div class="b">1</div><div>
+    <h3>Download the project and the dependencies</h3>
+    <p>The textures and models (217 MB, CC0) are not in the repository: the script downloads everything from the Poly Haven CDN into <code>public/ph</code>.</p>
+<pre><span class="k">git clone</span> <span class="s">https://github.com/inematds/reel3d-teste</span>
+<span class="k">cd</span> reel3d-teste && <span class="k">npm install</span>
+<span class="k">node</span> baixa-assets.mjs public/ph   <span class="c"># 132 files</span></pre>
+  </div></div>
+
+  <div class="step"><div class="b">2</div><div>
+    <h3>Check a frame before the video</h3>
+    <p>A single frame with few samples shows whether the scene, light and camera are right. With <code>debug</code>, the time of each stage is written on the image.</p>
+<pre><span class="k">npx remotion still</span> src/index.ts Quarto60 out/teste.jpg --frame=300 --gl=angle --props=<span class="s">'{"spp":16,"debug":true}'</span>
+<span class="k">bash</span> stills.sh Quarto60 16   <span class="c"># one frame per shot + contact sheet</span></pre>
+  </div></div>
+
+  <div class="step"><div class="b">3</div><div>
+    <h3>Record the narration (optional)</h3>
+    <p>One line of <code>narr/quarto.txt</code> per sentence. <code>gera.sh</code> uses inemavox's local TTS; swap in your own reference voice. <code>monta_audio.py</code> joins the sentences and writes the timings to <code>narr/tempos.json</code>; after transcribing each WAV with Whisper (word by word), the second stage writes the caption words.</p>
+<pre><span class="k">bash</span> narr/gera.sh
+<span class="k">python3</span> narr/monta_audio.py             <span class="c"># sentences → quarto.wav, casa.wav</span>
+<span class="k">python3</span> narr/monta_audio.py --palavras  <span class="c"># caption words</span></pre>
+  </div></div>
+
+  <div class="step"><div class="b">4</div><div>
+    <h3>Render the full video</h3>
+    <p>A single tab (one GPU), a 24 GB memory cap and a 6 h limit. It ends with the denoise filter and the narration in the MP4.</p>
+<pre><span class="k">bash</span> produz.sh Quarto60 <span class="s">"quarto 60 s"</span>
+<span class="k">bash</span> produz.sh Casa90 <span class="s">"casa 90 s"</span>
+<span class="k">grep</span> -a <span class="s">"Rendered"</span> out/render.log | <span class="k">tail</span> -1   <span class="c"># progress</span></pre>
+    <p>The last step of <code>produz.sh</code> sends the video to a local Telegram bot; without it, the final MP4 stays in <code>out/&lt;nome&gt;-v1-final.mp4</code>.</p>
+  </div></div>
+
+  <div class="step"><div class="b">5</div><div>
+    <h3>Tune the quality</h3>
+    <p>More samples = less grain and more time. Measured on the GB10 at 1080×1920:</p>
+    <div class="tbl"><table>
+      <tr><th>Setting</th><th>Time per frame</th><th>Use</th></tr>
+      <tr><td><code>spp 64 · bounces 4</code></td><td>~5 s</td><td>final video (with denoise filter)</td></tr>
+      <tr><td><code>spp 256 · bounces 6</code></td><td>~27 s</td><td>cover frame, grain-free</td></tr>
+    </table></div>
+  </div></div>
+</div></section>
+
+<section id="exemplos"><div class="wrap">
+  <span class="chip">Videos</span>
+  <h2>What has come out of here</h2>
+  <p class="sub">Both videos were rendered in full on this machine, with no AI-generated frames.</p>
+  <div class="ex">
+    <figure><video controls preload="none" playsinline poster="../assets/quarto-poster.jpg" src="../assets/quarto.mp4"></video><figcaption><strong>8 m² bedroom · 64 s.</strong> Floor-to-ceiling wardrobe, a long desk at the window, a raised bed with drawers that double as steps. Render: 3 h 44.</figcaption></figure>
+    <figure><video controls preload="none" playsinline poster="../assets/casa-poster.jpg" src="../assets/casa.mp4"></video><figcaption><strong>Single-story house · 87 s.</strong> From the facade inward: open-plan living room, in-line kitchen and, at the end, the same bedroom. Render: 5 h 26.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+  <span class="chip">Next</span>
+  <h2>Where it goes</h2>
+  <p class="sub">What has been done and what comes next.</p>
+  <div class="phase"><div class="tag">Done</div><div class="d"><strong>Bedroom 10 s, Bedroom 60 s and House 90 s</strong><span>Shared engine, word-by-word captions, narration with a local voice and full render on the GPU.</span></div></div>
+  <div class="phase"><div class="tag">Next</div><div class="d"><strong>The same scene in Blender</strong><span>Redo the bedroom and the house with headless Blender (Cycles), to compare quality, render time and build cost.</span></div></div>
+</div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="pill">Remotion 4</div><div class="pill">three.js</div><div class="pill">three-gpu-pathtracer</div><div class="pill">Poly Haven CC0</div><div class="pill">ffmpeg</div>
+    <p style="margin-top:18px">reel3d · 3D video by code ·
+      <a href="https://github.com/inematds/reel3d-teste">inematds/reel3d-teste</a> ·
+      <a href="https://inema.club">INEMA.CLUB</a></p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var KEY='reel3d-theme';
+    var b=document.body, t=document.getElementById('themeToggle');
+    try{ if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; } }catch(e){}
+    t.addEventListener('click',function(){
+      var light=b.classList.toggle('light');
+      t.textContent=light?'☀️':'🌙';
+      try{ localStorage.setItem(KEY, light?'light':'dark'); }catch(e){}
+    });
+  })();
+</script>
+</body>
+</html>
