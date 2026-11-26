@@ -1,5 +1,5 @@
 #!/bin/bash
-# Render completo → denoise → narração → cópia ≤44 MB → bot v3. Uso: bash produz.sh Quarto60|Casa90 "<legenda>"
+# Render completo → denoise → narraçêo → cópia ≤44 MB → bot v3. Uso: bash produz.sh Quarto60|Casa90 "<legenda>"
 cd "$(dirname "$0")"
 COMP=$1; CAP=$2; NOME=$([ "$COMP" = Quarto60 ] && echo quarto || echo casa)
 OUT=out/$NOME-v1.mp4; DN=out/$NOME-v1-dn.mp4; FIN=out/$NOME-v1-final.mp4; BOT=out/$NOME-v1-bot.mp4

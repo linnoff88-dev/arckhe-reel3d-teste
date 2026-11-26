@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Monta a trilha de narração de cada vídeo (um wav por linha → um wav só) e grava os tempos em tempos.json.
+"""Monta a trilha de narraçêo de cada vídeo (um wav por linha → um wav só) e grava os tempos em tempos.json.
 Etapa 1 (sem --palavras): atempo + corte do silêncio das pontas + pausas → <nome>.wav e tempos (linhas).
-Etapa 2 (--palavras): lê a transcrição Whisper (--words) de cada <nome>.wav e grava as palavras em tempos.json.
+Etapa 2 (--palavras): lê a transcriçêo Whisper (--words) de cada <nome>.wav e grava as palavras em tempos.json.
 """
 import json, subprocess, sys
 from pathlib import Path
 
 AQUI = Path(__file__).parent
-# corta: linha (1-based) → duração máxima em s (o chatterbox às vezes balbucia no fim; cortar pela última palavra transcrita)
+# corta: linha (1-based) → duraçêo máxima em s (o chatterbox às vezes balbucia no fim; cortar pela última palavra transcrita)
 CFG = {'quarto': {'atempo': 1.13, 'min0': 7.0, 'corta': {}}, 'casa': {'atempo': 1.0, 'min0': 9.5, 'cauda': 3.0, 'corta': {4: 2.75}}}
 LEAD, GAP, CAUDA = 0.3, 0.3, 1.4
 SR = 24000
@@ -71,7 +71,7 @@ def etapa2():
                 if txt.startswith('-') and wh:
                     wh[-1]['w'] += txt; wh[-1]['e'] = round(w['end'], 3); continue
                 wh.append({'w': txt, 's': round(w['start'], 3), 'e': round(w['end'], 3)})
-        # texto do roteiro com o tempo do Whisper (alinhamento por sequência; o que não casar é interpolado)
+        # texto do roteiro com o tempo do Whisper (alinhamento por sequência; o que nêo casar é interpolado)
         import difflib, unicodedata, re
         nz = lambda x: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', x.lower()).encode('ascii', 'ignore').decode())
         rot = (AQUI / f'{nome}.txt').read_text().split()

@@ -24,7 +24,7 @@
    {
     "ini": 28.229,
     "fim": 36.741,
-    "texto": "Agora, o truque principal: a cama sobe. Uma estrutura de aço levanta o colchão e libera o espaço de baixo."
+    "texto": "Agora, o truque principal: a cama sobe. Uma estrutura de aço levanta o colchêo e libera o espaço de baixo."
    },
    {
     "ini": 37.041,
@@ -39,12 +39,12 @@
    {
     "ini": 48.839,
     "fim": 55.745,
-    "texto": "Repara: nada fica no meio do quarto. A circulação fica livre, e a janela continua sendo o centro de tudo."
+    "texto": "Repara: nada fica no meio do quarto. A circulaçêo fica livre, e a janela continua sendo o centro de tudo."
    },
    {
     "ini": 56.045,
     "fim": 62.989,
-    "texto": "Cada centímetro tem uma função. Quarto pequeno não precisa parecer pequeno."
+    "texto": "Cada centímetro tem uma funçêo. Quarto pequeno nêo precisa parecer pequeno."
    }
   ],
   "palavras": [
@@ -449,7 +449,7 @@
     "e": 33.18
    },
    {
-    "w": "colchão",
+    "w": "colchêo",
     "s": 33.18,
     "e": 33.72
    },
@@ -669,7 +669,7 @@
     "e": 51.66
    },
    {
-    "w": "circulação",
+    "w": "circulaçêo",
     "s": 51.66,
     "e": 52.34
    },
@@ -749,7 +749,7 @@
     "e": 57.38
    },
    {
-    "w": "função.",
+    "w": "funçêo.",
     "s": 57.38,
     "e": 57.74
    },
@@ -764,7 +764,7 @@
     "e": 59.5
    },
    {
-    "w": "não",
+    "w": "nêo",
     "s": 59.5,
     "e": 59.86
    },
@@ -821,7 +821,7 @@
    {
     "ini": 44.809,
     "fim": 52.965,
-    "texto": "Do outro lado, a cozinha em linha: bancada, armários altos e uma ilha que também vira mesa de refeição."
+    "texto": "Do outro lado, a cozinha em linha: bancada, armários altos e uma ilha que também vira mesa de refeiçêo."
    },
    {
     "ini": 53.265,
@@ -1446,7 +1446,7 @@
     "e": 50.98
    },
    {
-    "w": "refeição.",
+    "w": "refeiçêo.",
     "s": 50.98,
     "e": 51.48
    },

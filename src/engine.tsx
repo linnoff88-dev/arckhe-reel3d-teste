@@ -1,5 +1,5 @@
 // Motor compartilhado: materiais PBR, caixas em escala real, modelos CC0, path tracing por quadro e legenda.
-// Cada composição chama criarComp() com a função que monta a cena e a que posiciona a câmera.
+// Cada composiçêo chama criarComp() com a funçêo que monta a cena e a que posiciona a câmera.
 import {AbsoluteFill, continueRender, delayRender, getInputProps, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import * as THREE from 'three';
@@ -65,7 +65,7 @@ function worldUV(geo: THREE.BufferGeometry, tile: number, rotate = false) {
   return geo;
 }
 
-// caixa arredondada em escala real; posição = centro
+// caixa arredondada em escala real; posiçêo = centro
 export function box(s: [number, number, number], p: [number, number, number], mat: THREE.Material, r = 0.006, tile = 1, rot = false) {
   const g = new RoundedBoxGeometry(s[0], s[1], s[2], 3, Math.min(r, Math.min(...s) / 2.01));
   g.translate(p[0], p[1], p[2]);
@@ -130,7 +130,7 @@ export type Config = {
   camera: (f: number, cam: THREE.PerspectiveCamera) => void;
   animFrame: (f: number) => number; // quadro do vídeo → quadro das molas (30 fps)
   legenda?: React.FC;
-  expo?: (f: number) => number; // exposição por quadro (externa × interna)
+  expo?: (f: number) => number; // exposiçêo por quadro (externa × interna)
 };
 
 export function criarComp(cfg: Config) {
@@ -227,7 +227,7 @@ export function criarComp(cfg: Config) {
   return Comp;
 }
 
-// ---------- legenda palavra a palavra (padrão INEMA: ≤3 palavras / 22 car., Montserrat Black, contorno 8 px, chave em #FACC15) ----------
+// ---------- legenda palavra a palavra (padrêo INEMA: ≤3 palavras / 22 car., Montserrat Black, contorno 8 px, chave em #FACC15) ----------
 export type Palavra = {w: string; s: number; e: number};
 export function blocos(pal: Palavra[]) {
   const out: {txt: Palavra[]; s: number; e: number}[] = [];

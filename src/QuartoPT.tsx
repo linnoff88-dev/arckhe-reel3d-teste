@@ -40,7 +40,7 @@ async function pbr(slug: string, opts: THREE.MeshStandardMaterialParameters = {}
   return new THREE.MeshStandardMaterial({map: semCor ? null : map, normalMap, roughnessMap, roughness: 1, ...opts});
 }
 
-// UV em escala real (metros / tile): projeção pela normal dominante. Mantém o veio coerente entre peças.
+// UV em escala real (metros / tile): projeçêo pela normal dominante. Mantém o veio coerente entre peças.
 function worldUV(geo: THREE.BufferGeometry, tile: number, rotate = false) {
   const p = geo.attributes.position, n = geo.attributes.normal, uv = geo.attributes.uv;
   for (let i = 0; i < p.count; i++) {
@@ -54,10 +54,10 @@ function worldUV(geo: THREE.BufferGeometry, tile: number, rotate = false) {
   return geo;
 }
 
-// caixa arredondada em escala real; posição = centro
+// caixa arredondada em escala real; posiçêo = centro
 function box(s: [number, number, number], p: [number, number, number], mat: THREE.Material, r = 0.006, tile = 1, rot = false) {
   const g = new RoundedBoxGeometry(s[0], s[1], s[2], 3, Math.min(r, Math.min(...s) / 2.01));
-  g.translate(p[0], p[1], p[2]); // UV usa a posição absoluta → veio contínuo
+  g.translate(p[0], p[1], p[2]); // UV usa a posiçêo absoluta → veio contínuo
   worldUV(g, tile, rot);
   g.translate(-p[0], -p[1], -p[2]);
   const m = new THREE.Mesh(g, mat);
@@ -163,7 +163,7 @@ async function montar(canvas: HTMLCanvasElement, width: number, height: number):
   teto.lookAt(0, 0, 0.2);
   scene.add(teto);
 
-  // helpers de animação
+  // helpers de animaçêo
   const drop = (g: THREE.Object3D, start: number, h: number, damping = 10) => (f: number) => {
     const k = sp(f, start, damping);
     g.visible = k > 0.001;
@@ -354,7 +354,7 @@ async function renderQuadro(m: Motor, f: number) {
   const tBvh = performance.now() - t0;
   const tC = performance.now();
   m.pt.reset();
-  // a compilação do shader é assíncrona: enquanto compila, renderSample() não acumula
+  // a compilaçêo do shader é assíncrona: enquanto compila, renderSample() nêo acumula
   let n = 0, tComp = 0;
   while (m.pt.samples < SPP) {
     if (m.pt.isCompiling) { const a = performance.now(); m.pt.renderSample(); await espera(50); tComp += performance.now() - a; continue; }
@@ -414,7 +414,7 @@ export const QuartoPT = () => {
       const tR = performance.now();
       const info0 = await renderQuadro(motor, f);
       const info = `ate efeito ${(tEf - marca.t0).toFixed(0)} | ate render ${(tR - tEf).toFixed(0)} | render ${(performance.now() - tR).toFixed(0)}\n` + info0;
-      // copia o quadro para um <img>: a captura do Remotion não precisa ler o canvas WebGL
+      // copia o quadro para um <img>: a captura do Remotion nêo precisa ler o canvas WebGL
       const tI = performance.now();
       if (props.img !== false && img.current) {
         img.current.src = ref.current!.toDataURL('image/jpeg', 0.95);

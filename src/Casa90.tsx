@@ -174,7 +174,7 @@ async function montarCasa(ctx: Ctx) {
   await montarQuarto(ctx, {pos: [Q.x, 0, Q.z], montado: true, porta: true, sol: false});
 }
 
-// ---------- planos (um por trecho da narração) ----------
+// ---------- planos (um por trecho da narraçêo) ----------
 const planos: Plano[] = [
   pl(0, [[-10, 7.5, 14], [-6, 7, 15.5], [-2, 6.5, 16]], [[0, 1.5, 0], [0, 1.5, 0.3], [0, 1.6, 0.5]], 60),
   pl(1, [[3.8, 1.7, 11], [-1.6, 1.7, 11]], [[0.4, 2.0, 4], [0.0, 2.0, 4]], 62),
@@ -204,5 +204,5 @@ export const Casa90 = criarComp({
     if (i === 3) return interpolate(f, [planos[3].ini, planos[3].fim], [1.0, 1.6], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
     return internos.has(i) ? 1.6 : 1.0;
   },
-  legenda: criarLegenda(tc.palavras, ['casa', 'inteira', 'térrea', 'telhado', 'madeira', 'gramado', 'pedra', 'janelas', 'porta', 'entra', 'sala', 'cozinha', 'maior', 'sofá', 'tapete', 'ilha', 'refeição', 'quarto', 'código', 'luz', 'nada', 'geometria', 'material', 'pequena', 'vida'], FPS),
+  legenda: criarLegenda(tc.palavras, ['casa', 'inteira', 'térrea', 'telhado', 'madeira', 'gramado', 'pedra', 'janelas', 'porta', 'entra', 'sala', 'cozinha', 'maior', 'sofá', 'tapete', 'ilha', 'refeiçêo', 'quarto', 'código', 'luz', 'nada', 'geometria', 'material', 'pequena', 'vida'], FPS),
 });

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>reel3d — vídeo 3D animado com código</title>
-<meta name="description" content="Reels 9:16 de um quarto e de uma casa montados peça por peça em código, com luz calculada por path tracing na GPU e narração local. Sem vídeo de IA.">
+<meta name="description" content="Reels 9:16 de um quarto e de uma casa montados peça por peça em código, com luz calculada por path tracing na GPU e narraçêo local. Sem vídeo de IA.">
 <link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/reel3d-teste/guia/">
 <link rel="alternate" hreflang="en" href="https://inematds.github.io/reel3d-teste/guia/en/">
 <link rel="alternate" hreflang="es" href="https://inematds.github.io/reel3d-teste/guia/es/">
@@ -135,7 +135,7 @@
     <div>
       <span class="chip">Vídeo 3D por código · sem IA de vídeo</span>
       <h1>Crie vídeo animado com <span class="amb">código</span></h1>
-      <p class="lead">Um quarto e uma casa montados peça por peça, com luz de verdade calculada na placa de vídeo e narração em voz local.</p>
+      <p class="lead">Um quarto e uma casa montados peça por peça, com luz de verdade calculada na placa de vídeo e narraçêo em voz local.</p>
       <div class="cta">
         <a class="btn" href="#exemplos">Ver os vídeos</a>
         <a class="btn ghost" href="#guia">Começar o guia</a>
@@ -147,18 +147,18 @@
 
 <section id="resumo" class="resumo"><div class="wrap">
   <span class="chip">Em resumo</span>
-  <p>O reel3d é um projeto que faz vídeos curtos em 3D (formato 9:16, de celular) escrevendo a cena em código, sem usar gerador de vídeo por inteligência artificial. Cada móvel é uma peça com medida real, que entra animada no lugar; a luz é calculada por <em>path tracing</em> (simulação de como a luz bate e rebate nas superfícies) na placa de vídeo. Serve para quem quer mostrar ambientes, produtos ou ideias com controle total de câmera e de tempo. Para rodar, você precisa de Node.js, de uma placa de vídeo e de paciência: cada quadro leva alguns segundos.</p>
+  <p>O reel3d é um projeto que faz vídeos curtos em 3D (formato 9:16, de celular) escrevendo a cena em código, sem usar gerador de vídeo por inteligência artificial. Cada móvel é uma peça com medida real, que entra animada no lugar; a luz é calculada por <em>path tracing</em> (simulaçêo de como a luz bate e rebate nas superfícies) na placa de vídeo. Serve para quem quer mostrar ambientes, produtos ou ideias com controle total de câmera e de tempo. Para rodar, você precisa de Node.js, de uma placa de vídeo e de paciência: cada quadro leva alguns segundos.</p>
 </div></section>
 
 <section id="oque"><div class="wrap">
   <span class="chip">O que é</span>
-  <h2>Uma cena que você escreve, não que você sorteia</h2>
+  <h2>Uma cena que você escreve, nêo que você sorteia</h2>
   <p class="sub">Em vez de pedir um vídeo para uma IA e torcer, você descreve o ambiente em TypeScript. Tudo fica repetível: mesmo código, mesmo vídeo.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/banner-grade.jpg" alt="Banner com as partes do projeto: cena em código, path tracing, móveis CC0, narração local" loading="lazy" style="width:100%;display:block"></figure>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/banner-grade.jpg" alt="Banner com as partes do projeto: cena em código, path tracing, móveis CC0, narraçêo local" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
-    <div class="card"><h3>🧱 Cena em escala real</h3><p>Paredes, cama, armários e bancadas são caixas com medidas em metros; modelos prontos (sofá, plantas, luminária) vêm do Poly Haven, de uso livre (CC0).</p></div>
-    <div class="card"><h3>💡 Luz fotorrealista</h3><p>three-gpu-pathtracer acumula 64 amostras por quadro com 4 rebatimentos de luz, e um filtro de ruído limpa o grão no fim.</p></div>
-    <div class="card"><h3>🎙️ Narração sincronizada</h3><p>A voz é gerada localmente (chatterbox, pelo inemavox); os tempos de cada frase guiam os planos de câmera e a legenda.</p></div>
+    <div class="card"><h3>🧱 Cena em escala real</h3><p>Paredes, cama, armários e bancadas sêo caixas com medidas em metros; modelos prontos (sofá, plantas, luminária) vêm do Poly Haven, de uso livre (CC0).</p></div>
+    <div class="card"><h3>💡 Luz fotorrealista</h3><p>three-gpu-pathtracer acumula 64 amostras por quadro com 4 rebatimentos de luz, e um filtro de ruído limpa o grêo no fim.</p></div>
+    <div class="card"><h3>🎙️ Narraçêo sincronizada</h3><p>A voz é gerada localmente (chatterbox, pelo inemavox); os tempos de cada frase guiam os planos de câmera e a legenda.</p></div>
   </div>
 </div></section>
 
@@ -168,7 +168,7 @@
   <p class="sub">O Remotion abre a cena num navegador sem tela, o three.js monta o 3D e o path tracer calcula a luz quadro a quadro.</p>
   <div class="flow">
     <span>Roteiro (.txt)</span><span class="arr">→</span>
-    <span>Narração por frase</span><span class="arr">→</span>
+    <span>Narraçêo por frase</span><span class="arr">→</span>
     <span>tempos.json</span><span class="arr">→</span>
     <span>Cena + câmera (src/)</span><span class="arr">→</span>
     <span>Path tracing na GPU</span><span class="arr">→</span>
@@ -177,8 +177,8 @@
   </div>
   <div class="grid g3" style="margin-top:26px">
     <div class="card"><h3>src/engine.tsx</h3><p>O motor comum: materiais PBR, caixas, carregamento dos modelos, planos de câmera, path tracing por quadro e legenda palavra a palavra.</p></div>
-    <div class="card"><h3>src/Quarto60.tsx · src/Casa90.tsx</h3><p>Cada vídeo é uma composição: monta a cena e diz quando cada peça entra e para onde a câmera vai.</p></div>
-    <div class="card"><h3>produz.sh</h3><p>Render completo, filtro de ruído, junção da narração e uma cópia leve (até 44 MB) para mandar no Telegram.</p></div>
+    <div class="card"><h3>src/Quarto60.tsx · src/Casa90.tsx</h3><p>Cada vídeo é uma composiçêo: monta a cena e diz quando cada peça entra e para onde a câmera vai.</p></div>
+    <div class="card"><h3>produz.sh</h3><p>Render completo, filtro de ruído, junçêo da narraçêo e uma cópia leve (até 44 MB) para mandar no Telegram.</p></div>
   </div>
 </div></section>
 
@@ -189,18 +189,18 @@
   <div class="grid g3">
     <div class="card"><h3>Node.js 20+</h3><p>Para o Remotion e o three.js.</p><pre><span class="k">node</span> -v</pre></div>
     <div class="card"><h3>GPU com Vulkan</h3><p>O render usa <code>--gl=angle</code> (GPU de verdade). <code>--gl=swangle</code> cai para a CPU e fica muito lento.</p><pre><span class="k">vulkaninfo</span> --summary</pre></div>
-    <div class="card"><h3>ffmpeg</h3><p>Filtro de ruído, junção da voz e compressão final.</p><pre><span class="k">ffmpeg</span> -version</pre></div>
+    <div class="card"><h3>ffmpeg</h3><p>Filtro de ruído, junçêo da voz e compressêo final.</p><pre><span class="k">ffmpeg</span> -version</pre></div>
   </div>
 </div></section>
 
 <section id="guia"><div class="wrap">
   <span class="chip">Guia de uso · passo a passo</span>
   <h2>Renderize o quarto e a casa</h2>
-  <p class="sub">Os comandos abaixo são os mesmos usados para gerar os dois vídeos desta página.</p>
+  <p class="sub">Os comandos abaixo sêo os mesmos usados para gerar os dois vídeos desta página.</p>
 
   <div class="step"><div class="b">1</div><div>
     <h3>Baixe o projeto e as dependências</h3>
-    <p>As texturas e modelos (217 MB, CC0) não vão no repositório: o script baixa tudo do CDN do Poly Haven para <code>public/ph</code>.</p>
+    <p>As texturas e modelos (217 MB, CC0) nêo vêo no repositório: o script baixa tudo do CDN do Poly Haven para <code>public/ph</code>.</p>
 <pre><span class="k">git clone</span> <span class="s">https://github.com/inematds/reel3d-teste</span>
 <span class="k">cd</span> reel3d-teste && <span class="k">npm install</span>
 <span class="k">node</span> baixa-assets.mjs public/ph   <span class="c"># 132 arquivos</span></pre>
@@ -208,13 +208,13 @@
 
   <div class="step"><div class="b">2</div><div>
     <h3>Confira um quadro antes do vídeo</h3>
-    <p>Um quadro solto com poucas amostras mostra se a cena, a luz e a câmera estão certas. Com <code>debug</code>, o tempo de cada etapa sai escrito na imagem.</p>
+    <p>Um quadro solto com poucas amostras mostra se a cena, a luz e a câmera estêo certas. Com <code>debug</code>, o tempo de cada etapa sai escrito na imagem.</p>
 <pre><span class="k">npx remotion still</span> src/index.ts Quarto60 out/teste.jpg --frame=300 --gl=angle --props=<span class="s">'{"spp":16,"debug":true}'</span>
 <span class="k">bash</span> stills.sh Quarto60 16   <span class="c"># um quadro por plano + folha de contato</span></pre>
   </div></div>
 
   <div class="step"><div class="b">3</div><div>
-    <h3>Grave a narração (opcional)</h3>
+    <h3>Grave a narraçêo (opcional)</h3>
     <p>Uma linha do <code>narr/quarto.txt</code> por frase. O <code>gera.sh</code> usa o TTS local do inemavox; troque pela sua voz de referência. O <code>monta_audio.py</code> junta as frases e grava os tempos em <code>narr/tempos.json</code>; depois de transcrever cada WAV com Whisper (palavra a palavra), a segunda etapa grava as palavras da legenda.</p>
 <pre><span class="k">bash</span> narr/gera.sh
 <span class="k">python3</span> narr/monta_audio.py             <span class="c"># frases → quarto.wav, casa.wav</span>
@@ -223,7 +223,7 @@
 
   <div class="step"><div class="b">4</div><div>
     <h3>Renderize o vídeo completo</h3>
-    <p>Uma aba só (uma GPU), teto de memória de 24 GB e 6 h de limite. Termina com o filtro de ruído e a narração no MP4.</p>
+    <p>Uma aba só (uma GPU), teto de memória de 24 GB e 6 h de limite. Termina com o filtro de ruído e a narraçêo no MP4.</p>
 <pre><span class="k">bash</span> produz.sh Quarto60 <span class="s">"quarto 60 s"</span>
 <span class="k">bash</span> produz.sh Casa90 <span class="s">"casa 90 s"</span>
 <span class="k">grep</span> -a <span class="s">"Rendered"</span> out/render.log | <span class="k">tail</span> -1   <span class="c"># progresso</span></pre>
@@ -232,11 +232,11 @@
 
   <div class="step"><div class="b">5</div><div>
     <h3>Ajuste a qualidade</h3>
-    <p>Mais amostras = menos grão e mais tempo. Medido no GB10 a 1080×1920:</p>
+    <p>Mais amostras = menos grêo e mais tempo. Medido no GB10 a 1080×1920:</p>
     <div class="tbl"><table>
-      <tr><th>Configuração</th><th>Tempo por quadro</th><th>Uso</th></tr>
+      <tr><th>Configuraçêo</th><th>Tempo por quadro</th><th>Uso</th></tr>
       <tr><td><code>spp 64 · bounces 4</code></td><td>~5 s</td><td>vídeo final (com filtro de ruído)</td></tr>
-      <tr><td><code>spp 256 · bounces 6</code></td><td>~27 s</td><td>quadro de capa, sem grão</td></tr>
+      <tr><td><code>spp 256 · bounces 6</code></td><td>~27 s</td><td>quadro de capa, sem grêo</td></tr>
     </table></div>
   </div></div>
 </div></section>
@@ -255,7 +255,7 @@
   <span class="chip">Próximos</span>
   <h2>Para onde vai</h2>
   <p class="sub">O que já foi feito e o que vem a seguir.</p>
-  <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Quarto 10 s, Quarto 60 s e Casa 90 s</strong><span>Motor comum, legenda palavra a palavra, narração com voz local e render completo na GPU.</span></div></div>
+  <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Quarto 10 s, Quarto 60 s e Casa 90 s</strong><span>Motor comum, legenda palavra a palavra, narraçêo com voz local e render completo na GPU.</span></div></div>
   <div class="phase"><div class="tag">Próximo</div><div class="d"><strong>A mesma cena no Blender</strong><span>Refazer o quarto e a casa com o Blender sem tela (Cycles), para comparar qualidade, tempo de render e custo de montagem.</span></div></div>
 </div></section>
 

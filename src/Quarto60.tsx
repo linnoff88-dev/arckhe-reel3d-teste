@@ -1,5 +1,5 @@
-// Quarto de 8 m², ~60 s, 9:16: montagem no 1º trecho e depois um ângulo por trecho da narração (voz nei).
-// Tempos vêm de narr/tempos.json (gerado por narr/monta_audio.py a partir da transcrição).
+// Quarto de 8 m², ~60 s, 9:16: montagem no 1º trecho e depois um ângulo por trecho da narraçêo (voz nei).
+// Tempos vêm de narr/tempos.json (gerado por narr/monta_audio.py a partir da transcriçêo).
 import * as THREE from 'three';
 import {cameraPorPlanos, criarComp, criarLegenda, Palavra, Plano} from './engine';
 import {FIM_MONTAGEM, montarQuarto} from './quartoMoveis';
@@ -28,7 +28,7 @@ const planos: Plano[] = [
   pl(5, [[-0.3, 1.0, 0.1], [-0.2, 0.85, 0.3]], [[0.2, 0.3, 1.15], [0.2, 0.3, 1.15]], 62),
   // 6 · nicho na cabeceira com luz
   pl(6, [[0.05, 1.55, 1.3], [0.35, 1.45, 0.75]], [[0.95, 1.35, -0.4], [1.0, 1.35, -0.4]], 62),
-  // 7 · vista de cima: circulação livre
+  // 7 · vista de cima: circulaçêo livre
   pl(7, [[0.0, 2.45, 1.25], [-0.15, 2.45, 1.05]], [[-0.1, 0.0, -0.45], [0.15, 0.0, -0.55]], 82),
   // 8 · fecho: plano geral do canto, pull back
   pl(8, [[0.0, 1.5, -1.15], [0.0, 1.9, -1.35]], [[0.0, 1.0, 1.2], [0.0, 0.95, 1.2]], 76),
@@ -41,5 +41,5 @@ export const Quarto60 = criarComp({
   montar: async (ctx) => { await montarQuarto(ctx); },
   camera: (f, cam: THREE.PerspectiveCamera) => cameraPorPlanos(planos, f, cam),
   animFrame: (f) => Math.min(FIM_MONTAGEM + 10, (f / fimMontagem) * FIM_MONTAGEM),
-  legenda: criarLegenda(tq.palavras, ['oito', 'metros', 'quadrados', 'guarda-roupa', 'parede', 'mesa', 'janela', 'armários', 'bancada', 'prateleiras', 'cama', 'sobe', 'aço', 'gavetas', 'degraus', 'nicho', 'luz', 'livre', 'centímetro', 'função', 'pequeno'], FPS),
+  legenda: criarLegenda(tq.palavras, ['oito', 'metros', 'quadrados', 'guarda-roupa', 'parede', 'mesa', 'janela', 'armários', 'bancada', 'prateleiras', 'cama', 'sobe', 'aço', 'gavetas', 'degraus', 'nicho', 'luz', 'livre', 'centímetro', 'funçêo', 'pequeno'], FPS),
 });
