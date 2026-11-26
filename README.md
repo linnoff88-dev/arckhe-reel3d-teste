@@ -1,6 +1,6 @@
 ï»¿# reel3d ê¢â¬â vêÂ­deo 3D animado com cêÂ³digo
 
-[![reel3d](guia/assets/banner.jpg)](https://inematds.github.io/reel3d-teste/guia/)
+[![reel3d](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/)
 
 **ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
 
@@ -10,7 +10,7 @@ O reel3d êÂ© um projeto que faz vêÂ­deos curtos em 3D (formato 9:16, d
 
 ## ê°Å¸ââ Guia de uso
 
-Guia completo (landing + passo a passo + os dois vêÂ­deos): **https://inematds.github.io/reel3d-teste/guia/**
+Guia completo (landing + passo a passo + os dois vêÂ­deos): **https://linnoff88-dev.github.io/arckhe-/guia/**
 
 ## VêÂ­deos
 
@@ -37,7 +37,7 @@ bash produz.sh Quarto60 "quarto 60 s"    # render ê¢â â filtro de ru�
 
 Texturas, HDRIs e modelos: [Poly Haven](https://polyhaven.com), CC0. CêÂ³digo: MIT.
 
-Feito no [INEMA.CLUB](https://inema.club).
+Feito no [ARCKHÉ AI](https://ARCKHÉ AI).
 
 ---
 

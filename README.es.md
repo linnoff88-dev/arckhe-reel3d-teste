@@ -1,6 +1,6 @@
 # reel3d — video 3D animado con código
 
-[![reel3d](guia/assets/banner-es.jpg)](https://inematds.github.io/reel3d-teste/guia/es/)
+[![reel3d](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ reel3d es un proyecto que hace videos cortos en 3D (formato 9:16, de celular) es
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso + los dos videos): **https://inematds.github.io/reel3d-teste/guia/es/**
+Guía completa (landing + paso a paso + los dos videos): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
 
 ## Videos
 
@@ -37,4 +37,4 @@ bash produz.sh Quarto60 "quarto 60 s"    # render → filtro de ruido → narrac
 
 Texturas, HDRIs y modelos: [Poly Haven](https://polyhaven.com), CC0. Código: MIT.
 
-Hecho en [INEMA.CLUB](https://inema.club).
+Hecho en [ARCKHÉ AI](https://ARCKHÉ AI).

@@ -227,7 +227,7 @@ export function criarComp(cfg: Config) {
   return Comp;
 }
 
-// ---------- legenda palavra a palavra (padrêo INEMA: ≤3 palavras / 22 car., Montserrat Black, contorno 8 px, chave em #FACC15) ----------
+// ---------- legenda palavra a palavra (padrêo ARCKHÉ: ≤3 palavras / 22 car., Montserrat Black, contorno 8 px, chave em #FACC15) ----------
 export type Palavra = {w: string; s: number; e: number};
 export function blocos(pal: Palavra[]) {
   const out: {txt: Palavra[]; s: number; e: number}[] = [];

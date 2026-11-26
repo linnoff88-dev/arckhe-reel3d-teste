@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>reel3d — video 3D animado con código</title>
 <meta name="description" content="Reels 9:16 de un cuarto y de una casa armados pieza por pieza en código, con luz calculada por path tracing en la GPU y narración local. Sin video de IA.">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/reel3d-teste/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/reel3d-teste/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/reel3d-teste/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -42,8 +42,8 @@
   nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
   nav .brand .emoji{font-size:1.25rem}
   nav .sep{color:var(--mut);opacity:.45}
-  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .inema:hover{filter:brightness(1.15)}
+  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .ARCKHÉ:hover{filter:brightness(1.15)}
   nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
   nav .pro:hover{filter:brightness(1.15)}
   nav .clubpro{display:inline-flex;align-items:center;gap:6px}
@@ -113,9 +113,9 @@
   <a class="brand" href="#top"><span class="emoji">🏠</span> reel3d</a>
   <span class="sep">|</span>
   <span class="clubpro">
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a class="ARCKHÉ" href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a>
     <span class="sep">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="pro" href="https://ARCKHÉ.pro" target="_blank" rel="noopener">PRO</a>
   </span>
   <div class="links">
     <a class="sec" href="#oque">Qué es</a>
@@ -125,7 +125,7 @@
     <a class="sec" href="#roadmap">Próximos</a>
     <span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">🌙</button>
-    <a class="btn" href="https://github.com/inematds/reel3d-teste" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/reel3d-teste" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -158,7 +158,7 @@
   <div class="grid g3">
     <div class="card"><h3>🧱 Escena a escala real</h3><p>Paredes, cama, armarios y mesadas son cajas con medidas en metros; los modelos listos (sofá, plantas, lámpara) vienen de Poly Haven, de uso libre (CC0).</p></div>
     <div class="card"><h3>💡 Luz fotorrealista</h3><p>three-gpu-pathtracer acumula 64 muestras por cuadro con 4 rebotes de luz, y un filtro de ruido limpia el grano al final.</p></div>
-    <div class="card"><h3>🎙️ Narración sincronizada</h3><p>La voz se genera localmente (chatterbox, mediante inemavox); los tiempos de cada frase guían los planos de cámara y el subtítulo.</p></div>
+    <div class="card"><h3>🎙️ Narración sincronizada</h3><p>La voz se genera localmente (chatterbox, mediante ARCKHÉvox); los tiempos de cada frase guían los planos de cámara y el subtítulo.</p></div>
   </div>
 </div></section>
 
@@ -201,7 +201,7 @@
   <div class="step"><div class="b">1</div><div>
     <h3>Descarga el proyecto y las dependencias</h3>
     <p>Las texturas y modelos (217 MB, CC0) no van en el repositorio: el script descarga todo del CDN de Poly Haven a <code>public/ph</code>.</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/inematds/reel3d-teste</span>
+<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/reel3d-teste</span>
 <span class="k">cd</span> reel3d-teste && <span class="k">npm install</span>
 <span class="k">node</span> baixa-assets.mjs public/ph   <span class="c"># 132 archivos</span></pre>
   </div></div>
@@ -215,7 +215,7 @@
 
   <div class="step"><div class="b">3</div><div>
     <h3>Graba la narración (opcional)</h3>
-    <p>Una línea de <code>narr/quarto.txt</code> por frase. <code>gera.sh</code> usa el TTS local de inemavox; cámbialo por tu voz de referencia. <code>monta_audio.py</code> une las frases y guarda los tiempos en <code>narr/tempos.json</code>; después de transcribir cada WAV con Whisper (palabra por palabra), la segunda etapa guarda las palabras del subtítulo.</p>
+    <p>Una línea de <code>narr/quarto.txt</code> por frase. <code>gera.sh</code> usa el TTS local de ARCKHÉvox; cámbialo por tu voz de referencia. <code>monta_audio.py</code> une las frases y guarda los tiempos en <code>narr/tempos.json</code>; después de transcribir cada WAV con Whisper (palabra por palabra), la segunda etapa guarda las palabras del subtítulo.</p>
 <pre><span class="k">bash</span> narr/gera.sh
 <span class="k">python3</span> narr/monta_audio.py             <span class="c"># frases → quarto.wav, casa.wav</span>
 <span class="k">python3</span> narr/monta_audio.py --palavras  <span class="c"># palabras del subtítulo</span></pre>
@@ -263,8 +263,8 @@
   <div class="wrap">
     <div class="pill">Remotion 4</div><div class="pill">three.js</div><div class="pill">three-gpu-pathtracer</div><div class="pill">Poly Haven CC0</div><div class="pill">ffmpeg</div>
     <p style="margin-top:18px">reel3d · video 3D por código ·
-      <a href="https://github.com/inematds/reel3d-teste">inematds/reel3d-teste</a> ·
-      <a href="https://inema.club">INEMA.CLUB</a></p>
+      <a href="https://github.com/linnoff88-dev/reel3d-teste">linnoff88-dev/reel3d-teste</a> ·
+      <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>
 
