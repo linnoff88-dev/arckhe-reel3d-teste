@@ -1,6 +1,6 @@
 # reel3d — animated 3D video with code
 
-[![reel3d](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
+[![reel3d](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-reel3d-teste/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ reel3d is a project that makes short 3D videos (9:16 format, for phones) by writ
 
 ## 📖 User guide
 
-Full guide (landing + step by step + the two videos): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
+Full guide (landing + step by step + the two videos): **https://linnoff88-dev.github.io/arckhe-reel3d-teste/guia/en/**
 
 ## Videos
 

@@ -407,7 +407,7 @@ const Caption = () => {
   return (
     <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 560}}>
       <div style={{fontFamily: 'Anton', fontSize: 96, color: '#FACC15', letterSpacing: 1, transform: `scale(${0.7 + 0.3 * pop})`,
-        WebkitTextStroke: '4px #0c0c10', paintOrder: 'stroke fill', textShadow: '0 6px 18px rgba(0,0,0,.45)'}}>{txt}</div>
+        WebkitTextStroke: '4px #0a0a14', paintOrder: 'stroke fill', textShadow: '0 6px 18px rgba(0,0,0,.45)'}}>{txt}</div>
     </AbsoluteFill>
   );
 };
@@ -449,7 +449,7 @@ const Scene = () => {
 export const Quarto = () => {
   const {width, height} = useVideoConfig();
   return (
-    <AbsoluteFill style={{backgroundColor: '#0c0c10'}}>
+    <AbsoluteFill style={{backgroundColor: '#0a0a14'}}>
       <ThreeCanvas width={width} height={height} shadows gl={{antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05}}>
         <Scene />
       </ThreeCanvas>
