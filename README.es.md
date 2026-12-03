@@ -37,4 +37,4 @@ bash produz.sh Quarto60 "quarto 60 s"    # render → filtro de ruido → narrac
 
 Texturas, HDRIs y modelos: [Poly Haven](https://polyhaven.com), CC0. Código: MIT.
 
-Hecho en [ARCKHÉ AI](https://ARCKHÉ AI).
+Hecho en [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-ai/).
