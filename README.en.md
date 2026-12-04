@@ -1,6 +1,6 @@
 # reel3d — animated 3D video with code
 
-[![reel3d](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-reel3d-teste/guia/en/)
+[![reel3d](https://linnoff88-dev.github.io/arckhe-reel3d-teste/guia/)](https://linnoff88-dev.github.io/arckhe-reel3d-teste/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
